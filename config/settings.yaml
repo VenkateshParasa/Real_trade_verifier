@@ -1,0 +1,78 @@
+# Realtime Trade Checker — runtime settings
+
+# Output
+output_dir: reports
+log_dir: logs
+
+# Data source preference: tradingview | api | auto (tradingview then api fallback)
+data_source: auto
+
+# AI provider preference: auto | gemini | groq | ollama
+ai_provider: auto
+
+# Indicators to evaluate. Disable any by setting enabled: false.
+# Thresholds match REQUIREMENTS.md §4.2.
+indicators:
+  - name: RSI
+    enabled: true
+    params: { length: 14 }
+    thresholds: { buy_below: 30, sell_above: 70 }
+
+  - name: MACD
+    enabled: true
+    params: { fast: 12, slow: 26, signal: 9 }
+
+  - name: BollingerBands
+    enabled: true
+    params: { length: 20, std: 2 }
+
+  - name: Stochastic
+    enabled: true
+    params: { k: 14, d: 3, smooth: 3 }
+    thresholds: { buy_below: 20, sell_above: 80 }
+
+  - name: ADX
+    enabled: true
+    params: { length: 14 }
+    thresholds: { trend_min: 25, no_trade_below: 20 }
+
+  - name: EMA_20_50
+    enabled: true
+    params: { fast: 20, slow: 50 }
+
+  - name: EMA_50_200
+    enabled: true
+    params: { fast: 50, slow: 200 }
+
+  - name: Supertrend
+    enabled: true
+    params: { length: 10, multiplier: 3 }
+
+  - name: OBV
+    enabled: true
+    params: { lookback_sessions: 5 }
+
+  - name: ATR_Momentum
+    enabled: true
+    params: { atr_length: 14, return_lookback: 10, multiplier: 1.5 }
+
+# Final-verdict weights (must sum to 1.0)
+verdict_weights:
+  technical: 0.5
+  fundamental: 0.3
+  news: 0.2
+
+# Verdict thresholds on weighted score in [-1, +1]
+verdict_thresholds:
+  strong_buy: 0.6
+  buy: 0.2
+  sell: -0.2
+  strong_sell: -0.6
+
+# News
+news:
+  hours_lookback: 24
+  sources:
+    - google_news
+    - moneycontrol
+  max_headlines_per_stock: 20

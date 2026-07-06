@@ -1,0 +1,33 @@
+# Secrets
+.env
+.tradingview_state.json
+
+# Output / generated artifacts
+reports/
+logs/
+screenshots/
+debug_dom/
+.cache/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtualenvs
+.venv/
+venv/
+env/
+
+# Editor
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Playwright
+playwright-report/
+test-results/

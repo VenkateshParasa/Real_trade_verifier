@@ -1,0 +1,8 @@
+# Watchlist of NSE tickers to analyze.
+# Use plain ticker symbols (no .NS suffix; the system adds it where needed).
+# Leave the list empty to default to Nifty 50.
+
+stocks:
+  - RELIANCE
+  - TCS
+  - INFY

@@ -1,0 +1,85 @@
+# Strategy registry.
+#
+# Each entry maps a strategy name (as it appears in the Trade_picker HTML's STRATEGY
+# column) to the TradingView indicators that should be drawn on the chart when
+# verifying a trade for that strategy.
+#
+# - tv_name: the searchable name in TradingView's "Indicators" dialog
+# - judge_key: the key our threshold engine uses to interpret the value
+#              (see src/verification/thresholds.py)
+# - params: forwarded to pandas-ta when computing the value at sig_date
+#
+# Add or adjust entries as you encounter new strategy names. The CLI will warn
+# and skip indicator-level verification for any strategy not listed here (it will
+# still verify entry/exit prices and produce a screenshot).
+
+CCI_VWAP:
+  description: "CCI mean-reversion confirmed by price-vs-VWAP trend filter"
+  timeframe: "1D"
+  indicators:
+    - tv_name: "Commodity Channel Index"
+      judge_key: CCI
+      params: { length: 20 }
+    - tv_name: "VWAP"
+      judge_key: VWAP
+      params: { anchor: "session" }
+
+TREND_MOMENTUM:
+  description: "EMA fast/slow trend filter with MACD momentum confirmation"
+  timeframe: "1D"
+  indicators:
+    - tv_name: "Moving Average Exponential"
+      judge_key: EMA_FAST
+      params: { length: 20 }
+    - tv_name: "Moving Average Exponential"
+      judge_key: EMA_SLOW
+      params: { length: 50 }
+    - tv_name: "MACD"
+      judge_key: MACD
+      params: { fast: 12, slow: 26, signal: 9 }
+
+MFI:
+  description: "Money Flow Index overbought/oversold"
+  timeframe: "1D"
+  indicators:
+    - tv_name: "Money Flow Index"
+      judge_key: MFI
+      params: { length: 14 }
+
+RSI_BB:
+  description: "RSI extremes within Bollinger Bands"
+  timeframe: "1D"
+  indicators:
+    - tv_name: "Relative Strength Index"
+      judge_key: RSI
+      params: { length: 14 }
+    - tv_name: "Bollinger Bands"
+      judge_key: BBANDS
+      params: { length: 20, std: 2 }
+
+STOCH_RSI:
+  description: "Stochastic RSI extremes"
+  timeframe: "1D"
+  indicators:
+    - tv_name: "Stochastic RSI"
+      judge_key: STOCH_RSI
+      params: { length: 14, k: 3, d: 3 }
+
+SUPERTREND_ADX:
+  description: "Supertrend direction confirmed by ADX trend strength"
+  timeframe: "1D"
+  indicators:
+    - tv_name: "Supertrend"
+      judge_key: SUPERTREND
+      params: { length: 10, multiplier: 3 }
+    - tv_name: "Average Directional Index"
+      judge_key: ADX
+      params: { length: 14 }
+
+OBV_TREND:
+  description: "On-Balance Volume momentum"
+  timeframe: "1D"
+  indicators:
+    - tv_name: "On Balance Volume"
+      judge_key: OBV
+      params: { lookback_sessions: 5 }
